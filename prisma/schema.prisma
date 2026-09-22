@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum EstadoCurso {
+  ABIERTO
+  CERRADO
+}
+
+enum EstadoMatricula {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+model User {
+  id         Int         @id @default(autoincrement())
+  name       String
+  email      String      @unique
+  password   String
+  role       Role        @default(USER)
+  createdAt  DateTime    @default(now())
+  matriculas Matricula[]
+
+  @@map("users")
+}
+
+model Curso {
+  id          Int         @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  creditos    Int
+  cupos       Int
+  estado      EstadoCurso @default(ABIERTO)
+  createdAt   DateTime    @default(now())
+  matriculas  Matricula[]
+
+  @@map("cursos")
+}
+
+model Matricula {
+  id        Int             @id @default(autoincrement())
+  estado    EstadoMatricula @default(PENDIENTE)
+  mensaje   String?
+  createdAt DateTime        @default(now())
+
+  userId  Int
+  user    User  @relation(fields: [userId], references: [id])
+  cursoId Int
+  curso   Curso @relation(fields: [cursoId], references: [id])
+
+  @@map("matriculas")
+}
