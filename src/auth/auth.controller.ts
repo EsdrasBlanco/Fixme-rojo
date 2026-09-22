@@ -12,8 +12,6 @@ export class AuthController {
     return this.authService.register(createUserDto);
   }
 
-  // BUG: sin @HttpCode(HttpStatus.OK), un login exitoso responde 201
-  // Created, que no tiene sentido: el login no crea nada nuevo.
   @Post('login')
   login(@Body() loginDto: LoginDto) {
     return this.authService.login(loginDto);

@@ -5,10 +5,9 @@ CRUD para 3 tablas: usuarios, cursos y matrículas.
 
 > Este repositorio se usa como ejercicio de práctica: a propósito tiene
 > errores regados en el código. Esta es la versión más sencilla de la
-> serie: la mayoría son errores de sintaxis, tipos y lógica básica, y
-> además **están marcados con un comentario `// BUG:`** justo donde están,
-> explicando cuál es el problema. La idea es que los encuentres, entiendas
-> por qué están mal y los corrijas.
+> serie: la mayoría son errores de sintaxis, tipos y lógica básica. No
+> hay comentarios que los delaten: hay que leer el código, apoyarte en
+> lo que te marca el editor, y probar cada endpoint para encontrarlos.
 
 ## Requisitos
 
@@ -81,9 +80,8 @@ prisma/
 ## Reto
 
 Hay **10 bugs** escondidos en distintas capas (dto, services, controllers,
-guards, main.ts), cada uno marcado con un comentario `// BUG:`. Como no
-hay Swagger todavía, prueba los endpoints con Postman, Insomnia, Thunder
-Client o el REST Client de tu editor.
+guards, main.ts). Como no hay Swagger todavía, prueba los endpoints con
+Postman, Insomnia, Thunder Client o el REST Client de tu editor.
 
 Tips:
 

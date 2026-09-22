@@ -8,7 +8,6 @@ export class CreateUserDto {
   @IsEmail()
   email: string;
 
-  // BUG: 60 caracteres mínimo es demasiado, nadie va a poder registrarse.
   @IsString()
   @MinLength(60)
   password: string;

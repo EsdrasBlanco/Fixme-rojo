@@ -25,8 +25,6 @@ export class CursosController {
     return this.cursosService.findAll();
   }
 
-  // BUG: falta el ParseIntPipe. El "id" llega como string desde la URL, y
-  // el service espera un number para hacer la consulta a Prisma.
   @Get(':id')
   findOne(@Param('id') id: number) {
     return this.cursosService.findOne(id);

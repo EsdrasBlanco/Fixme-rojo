@@ -13,8 +13,6 @@ export class UsersService {
       throw new ConflictException('El correo ya está registrado');
     }
 
-    // BUG: falta el "await". hashedPassword termina siendo una Promise, no
-    // el hash, y todos los logins van a fallar después.
     const hashedPassword = bcrypt.hash(createUserDto.password, 10);
 
     const user = await this.prisma.user.create({

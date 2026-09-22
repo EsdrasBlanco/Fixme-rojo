@@ -1,7 +1,7 @@
 {
   "name": "api-academia-fixme",
   "version": "0.0.1",
-  "description": "API de gestion academica con NestJS + Prisma + JWT. Repositorio de practica: contiene errores intencionales (sintaxis, tipos y logica basica) marcados con comentarios // BUG:.",
+  "description": "API de gestion academica con NestJS + Prisma + JWT. Repositorio de practica: contiene errores intencionales (sintaxis, tipos y logica basica), sin pistas en el codigo.",
   "author": "",
   "private": true,
   "license": "UNLICENSED",

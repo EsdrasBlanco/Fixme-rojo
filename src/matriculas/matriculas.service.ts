@@ -13,8 +13,6 @@ export class MatriculasService {
     });
   }
 
-  // BUG: el where está filtrando por "id" (el id de la propia matrícula),
-  // no por "userId". Así nunca muestra las matrículas del usuario correcto.
   findMine(userId: number) {
     return this.prisma.matricula.findMany({
       where: { id: userId },
@@ -22,7 +20,6 @@ export class MatriculasService {
     });
   }
 
-  // BUG: el método se llama "findUnique", no "findUniqe".
   async findOne(id: number) {
     const matricula = await this.prisma.matricula.findUniqe({
       where: { id },

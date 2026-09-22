@@ -22,8 +22,6 @@ import { UpdateMatriculaDto } from './dto/update-matricula.dto.js';
 export class MatriculasController {
   constructor(private readonly matriculasService: MatriculasService) {}
 
-  // BUG: falta @Roles('ADMIN') aquí. Sin eso, RolesGuard no exige ningún
-  // rol y cualquier usuario logueado puede ver las matrículas de todos.
   @UseGuards(RolesGuard)
   @Get()
   findAll() {

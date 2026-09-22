@@ -6,7 +6,6 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  // BUG: la opción se llama "whitelist", no "whitelistt".
   app.useGlobalPipes(
     new ValidationPipe({
       whitelistt: true,

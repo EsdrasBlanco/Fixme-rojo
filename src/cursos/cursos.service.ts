@@ -23,9 +23,6 @@ export class CursosService {
     return this.prisma.curso.create({ data: createCursoDto });
   }
 
-  // BUG: falta validar que el curso exista antes de actualizar (llamar a
-  // this.findOne(id)). Sin eso, actualizar un id que no existe revienta
-  // con un error 500 de Prisma en vez de un 404 claro.
   async update(id: number, updateCursoDto: UpdateCursoDto) {
     return this.prisma.curso.update({
       where: { id },
