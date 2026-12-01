@@ -15,13 +15,13 @@ export class MatriculasService {
 
   findMine(userId: number) {
     return this.prisma.matricula.findMany({
-      where: { id: userId },
+      where: { userId },
       include: { curso: true },
     });
   }
 
   async findOne(id: number) {
-    const matricula = await this.prisma.matricula.findUniqe({
+    const matricula = await this.prisma.matricula.findUnique({
       where: { id },
       include: { curso: true },
     });

@@ -12,6 +12,7 @@ export class AuthController {
     return this.authService.register(createUserDto);
   }
 
+  @HttpCode(HttpStatus.OK)
   @Post('login')
   login(@Body() loginDto: LoginDto) {
     return this.authService.login(loginDto);

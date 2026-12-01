@@ -24,6 +24,7 @@ export class CursosService {
   }
 
   async update(id: number, updateCursoDto: UpdateCursoDto) {
+    await this.findOne(id);
     return this.prisma.curso.update({
       where: { id },
       data: updateCursoDto,
